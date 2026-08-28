@@ -21,7 +21,6 @@ android {
     defaultConfig {
         applicationId = "com.manhadecor.upi_qr_scanner"
 
-        // Google ML Kit GenAI Image Description requires Android SDK 26+
         minSdk = 26
 
         targetSdk = flutter.targetSdkVersion
@@ -32,6 +31,15 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("debug")
+
+            // Enable R8/ProGuard rules
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }
