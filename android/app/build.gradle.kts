@@ -20,7 +20,10 @@ android {
 
     defaultConfig {
         applicationId = "com.manhadecor.upi_qr_scanner"
-        minSdk = 21
+
+        // Google ML Kit GenAI Image Description requires Android SDK 26+
+        minSdk = 26
+
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
