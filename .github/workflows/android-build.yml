@@ -35,6 +35,9 @@ jobs:
     - name: Flutter pub get
       run: flutter pub get
 
+    - name: Regenerate missing Android files
+      run: flutter create --platforms=android .
+
     - name: Build APK
       run: flutter build apk --release --no-pub --no-tree-shake-icons
 
